@@ -1,3 +1,5 @@
+-- APPLIED TO PRODUCTION on 2026-12-24.
+--
 -- Admissions enquiry tracking.
 --
 -- This is the FIRST table in the schema that must accept a write from a
