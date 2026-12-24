@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { rupeesToMinor, formatMinor, sumMinor, isValidMinor } from "./money";
+import { rupeesToMinor, formatMinor, formatMinorAxis, sumMinor, isValidMinor } from "./money";
 
 describe("rupeesToMinor", () => {
   it("converts whole rupees", () => {
@@ -34,6 +34,13 @@ describe("formatMinor", () => {
 
   it("formats zero", () => {
     expect(formatMinor(0)).toBe("₹0.00");
+  });
+});
+
+describe("formatMinorAxis", () => {
+  it("shows rupees, not raw paise, with no trailing decimals", () => {
+    expect(formatMinorAxis(200000000)).toBe("₹20,00,000");
+    expect(formatMinorAxis(0)).toBe("₹0");
   });
 });
 

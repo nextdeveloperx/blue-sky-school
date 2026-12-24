@@ -25,6 +25,18 @@ export function formatMinor(amountMinor: number): string {
   return INR_FORMATTER.format(amountMinor / 100);
 }
 
+const INR_AXIS_FORMATTER = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
+/** Shorter form for chart axis ticks, e.g. 200000000 -> "₹20,00,000". */
+export function formatMinorAxis(amountMinor: number): string {
+  return INR_AXIS_FORMATTER.format(amountMinor / 100);
+}
+
 /** Sums an array of minor-unit amounts. */
 export function sumMinor(amounts: number[]): number {
   return amounts.reduce((total, amount) => total + amount, 0);

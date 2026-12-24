@@ -44,7 +44,7 @@ import { InfoHelp } from "@/components/InfoHelp";
 import { ChartTypeSwitcher } from "@/components/charts/ChartTypeSwitcher";
 import { useSession } from "@/lib/auth/useSession";
 import { getSupabaseClient } from "@/lib/supabase/client";
-import { formatMinor } from "@/lib/finance/money";
+import { formatMinor, formatMinorAxis } from "@/lib/finance/money";
 import { toCsv, downloadCsv } from "@/lib/export/csv";
 import {
   canManageExpenses,
@@ -337,6 +337,7 @@ export default function ExpensesPage() {
         data={categoryChartData}
         valueLabel="Spent"
         valueFormatter={formatMinor}
+        axisFormatter={formatMinorAxis}
         onElementClick={setCategoryDrill}
         availableTypes={["bar", "pie", "doughnut"]}
         defaultType="bar"
@@ -352,6 +353,7 @@ export default function ExpensesPage() {
         data={trendChartData}
         valueLabel="Spent"
         valueFormatter={formatMinor}
+        axisFormatter={formatMinorAxis}
         onElementClick={setPeriodDrill}
         availableTypes={["bar", "line"]}
         defaultType="bar"

@@ -69,6 +69,7 @@ export function ChartTypeSwitcher({
   data,
   valueLabel = "Value",
   valueFormatter = (v: number) => String(v),
+  axisFormatter,
   onElementClick,
   availableTypes = ["bar", "line", "pie", "doughnut"],
   defaultType = "bar",
@@ -83,6 +84,8 @@ export function ChartTypeSwitcher({
   data: ChartDatum[];
   valueLabel?: string;
   valueFormatter?: (v: number) => string;
+  /** Formats Y-axis ticks. Needed for money, whose raw values are paise. */
+  axisFormatter?: (v: number) => string;
   onElementClick?: (name: string) => void;
   availableTypes?: ChartKind[];
   defaultType?: ChartKind;
@@ -150,7 +153,13 @@ export function ChartTypeSwitcher({
             <BarChart data={data}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
+              <YAxis
+                allowDecimals={false}
+                tickLine={false}
+                axisLine={false}
+                tickFormatter={axisFormatter}
+                width={axisFormatter ? 90 : undefined}
+              />
               <ChartTooltip
                 content={<ChartTooltipContent formatter={(v) => valueFormatter(Number(v))} />}
               />
@@ -172,7 +181,13 @@ export function ChartTypeSwitcher({
             <LineChart data={data}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
+              <YAxis
+                allowDecimals={false}
+                tickLine={false}
+                axisLine={false}
+                tickFormatter={axisFormatter}
+                width={axisFormatter ? 90 : undefined}
+              />
               <ChartTooltip
                 content={<ChartTooltipContent formatter={(v) => valueFormatter(Number(v))} />}
               />

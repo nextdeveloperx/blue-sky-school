@@ -36,7 +36,7 @@ import {
 import { StatusBadge } from "@/components/StatusBadge";
 import { ChartTypeSwitcher, type ChartDatum } from "@/components/charts/ChartTypeSwitcher";
 import { getSupabaseClient } from "@/lib/supabase/client";
-import { formatMinor } from "@/lib/finance/money";
+import { formatMinor, formatMinorAxis } from "@/lib/finance/money";
 import { computeExpenseTotals } from "@/lib/expenses/expenseHelpers";
 import { useSession } from "@/lib/auth/useSession";
 
@@ -396,6 +396,7 @@ const DashboardPage = () => {
             data={outstandingByClassChart}
             valueLabel="Outstanding"
             valueFormatter={(v) => formatMinor(v)}
+            axisFormatter={formatMinorAxis}
             onElementClick={setFeeDrill}
             emptyMessage="No outstanding dues — everything generated so far is fully paid."
             isLoading={feeSectionLoading}
