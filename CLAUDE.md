@@ -41,6 +41,9 @@ for the user-facing structure.
   replacing the function. Use `DROP FUNCTION` (exact old signature) then
   `CREATE FUNCTION`, and re-apply the revoke/grant pair, since a dropped +
   recreated function does not inherit the old one's privileges.
+- `revoke update (column)` does nothing while the role holds table-wide
+  `UPDATE`. Revoke on the table, then grant the allowed columns (migration
+  36). A new editable column on `profiles` needs its own grant.
 - `auth_has_role()` and `is_verified_parent_of()` are the two central
   trust-boundary helpers — nearly every RLS policy in the schema calls one
   of them. Both also now check `profiles.is_active`. If you need to change

@@ -142,7 +142,10 @@ begin
   perform set_config('request.jwt.claim.sub', v_new::text, true);
   perform set_config('request.jwt.claims', json_build_object('sub', v_new, 'role', 'authenticated')::text, true);
   perform public.request_student_link('T35-1', 'T35 Own');
-  select count(*) into v_count from public.parent_student_links;
+  -- Read as the principal: since migration 36 a pending link is hidden from the parent.
+  perform set_config('request.jwt.claim.sub', v_principal::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', v_principal, 'role', 'authenticated')::text, true);
+  select count(*) into v_count from public.parent_student_links where student_id = v_student;
   if v_count <> 1 then raise exception 'FAIL link request after role change: %', v_count; end if;
 
   -- 11. Anonymous callers cannot run the new functions.

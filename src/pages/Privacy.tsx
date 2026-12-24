@@ -4,7 +4,7 @@ const SECTIONS = [
   {
     heading: "What this policy covers",
     body: [
-      "This policy explains what information Blue Sky School collects through this website and our school management system, why we collect it, and how it's protected — for visitors browsing the public site, parents using the Family Dashboard, and staff using the admin system.",
+      "This policy explains what information Blue Sky School collects through this website and our school management system, why we collect it, and how it's protected — for visitors browsing the public site, parents using the Family Dashboard, students with a school login, and staff using the admin system.",
     ],
   },
   {
@@ -12,7 +12,8 @@ const SECTIONS = [
     body: [
       "Public visitors: if you submit an admissions enquiry or the contact form, we collect the details you provide (such as your name and contact information) so the school can respond to you.",
       "Parents: creating a Family Dashboard account collects your name, email, and password (handled securely by our authentication provider, Supabase — we never see or store your password in plain text). Linking to a child's record requires school staff to verify the relationship before any student information becomes visible to you.",
-      "Students: academic records (marks, results, attendance where applicable) and fee/payment records are maintained by the school for enrolled students and are only visible to the student's verified parent and authorized school staff.",
+      "Students: academic records (marks, results, attendance where applicable) and fee/payment records are maintained by the school for enrolled students and are only visible to the student's verified parent, authorized school staff, and, as described below, the student's own login.",
+      "Student login: a new sign-in that is not a parent or staff account is treated as a student login. We collect the name and email address it signs in with. It shows no school information until the school links it to a student record. After that it shows that student's name, admission number, class, published results, and outstanding fees, and nothing about anyone else.",
       "Staff: accounts are created only by the principal through an invitation; we store the staff information needed to run the school (role, designation, payroll where applicable).",
       "Sign-in: you may sign in with an email and password, or with Google. If you use Google, we receive only the basic profile information Google provides (name, email) to create your account — we never see your Google password.",
     ],
@@ -27,7 +28,7 @@ const SECTIONS = [
   {
     heading: "Who can see what",
     body: [
-      "Access is strictly role-based and enforced at the database level, not just hidden in the app's interface. A parent can only ever see their own verified child's published results, fees, and payments — never any other student's. Teachers see only the students and marks relevant to their assignments. Only the principal and accountant have access to financial and staff records.",
+      "Access is strictly role-based and enforced at the database level, not just hidden in the app's interface. A parent sees nothing about a child until the school has approved the link, and then only that child's published results, fees, and payments. A student login sees only its own linked record. Teachers see only the students and marks relevant to their assignments. Only the principal and accountant have access to financial and staff records.",
       "The public homepage shows only aggregate, anonymous statistics (such as total active student and teacher counts) — never individual names or records.",
     ],
   },

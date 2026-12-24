@@ -92,7 +92,7 @@ export default function PortalDashboardPage() {
             <h2 className="font-heading font-semibold text-lg text-foreground">No children linked yet</h2>
             <p className="text-muted-foreground text-sm max-w-sm">
               Request access to your child's record. The school office reviews and verifies every
-              request before you can see results, fees, and payments.
+              request before you can see anything about your child. A request appears here only after it is approved.
             </p>
           </div>
           <Button asChild className="mt-2">

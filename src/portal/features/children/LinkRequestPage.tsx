@@ -52,7 +52,7 @@ export default function LinkRequestPage() {
       </p>
       {submitted && (
         <p className="text-sm text-primary">
-          Request submitted. You'll see it listed once reviewed by the school.
+          Request submitted. Your child will appear on your dashboard once the school approves it.
         </p>
       )}
       <Form {...form}>
