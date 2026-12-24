@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, LogIn, LogOut, LayoutDashboard } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/blue-sky-school-logo.png";
+import logo from "@/assets/blue-sky-school-logo-small.png";
 import { ThemeToggle } from "@/lib/theme/ThemeToggle";
 import { useSession } from "@/lib/auth/useSession";
 import { resolveRoleRedirect } from "@/lib/auth/resolveRoleRedirect";

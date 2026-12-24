@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "@/assets/blue-sky-school-logo.png";
+import logo from "@/assets/blue-sky-school-logo-small.png";
 import {
   Sidebar,
   SidebarContent,

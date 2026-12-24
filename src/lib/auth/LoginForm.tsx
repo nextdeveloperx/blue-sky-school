@@ -17,7 +17,7 @@ import {
 import { getSupabaseClient } from "@/lib/supabase/client";
 import { resolveRoleRedirect } from "@/lib/auth/resolveRoleRedirect";
 import type { AppRole } from "@/lib/auth/useSession";
-import logo from "@/assets/blue-sky-school-logo.png";
+import logo from "@/assets/blue-sky-school-logo-small.png";
 
 function GoogleIcon() {
   return (

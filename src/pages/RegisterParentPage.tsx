@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { MailCheck, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import logo from "@/assets/blue-sky-school-logo.png";
+import logo from "@/assets/blue-sky-school-logo-small.png";
 import {
   Form,
   FormControl,

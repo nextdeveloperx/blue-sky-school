@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
-import logo from "@/assets/blue-sky-school-logo.png";
+import logo from "@/assets/blue-sky-school-logo-small.png";
 
 const Footer = () => {
   return (
