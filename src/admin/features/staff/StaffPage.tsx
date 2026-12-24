@@ -43,6 +43,7 @@ import {
   type StudentSearchResult,
 } from "@/admin/features/fees/StudentSearchCombobox";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import { firstEmbedded } from "@/lib/supabase/embedded";
 import type { AppRole } from "@/lib/auth/useSession";
 
 const ROLES: AppRole[] = ["principal", "accountant", "teacher", "parent", "student"];
@@ -82,17 +83,17 @@ export default function StaffPage() {
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []).map((p) => {
-        const staffRecord = (p.staff as unknown as
-          | { id: string; designation: string | null; staff_code: string | null }[]
-          | null) ?? [];
+        const staffRecord = firstEmbedded(
+          p.staff as unknown as { id: string; designation: string | null; staff_code: string | null } | null,
+        );
         return {
           id: p.id,
           email: p.email,
           is_active: p.is_active,
           roles: (p.user_roles ?? []).map((r: { role: string }) => r.role as AppRole),
-          staffId: staffRecord[0]?.id ?? null,
-          staffDesignation: staffRecord[0]?.designation ?? null,
-          staffCode: staffRecord[0]?.staff_code ?? null,
+          staffId: staffRecord?.id ?? null,
+          staffDesignation: staffRecord?.designation ?? null,
+          staffCode: staffRecord?.staff_code ?? null,
         };
       });
     },
