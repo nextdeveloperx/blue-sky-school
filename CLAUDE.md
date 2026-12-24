@@ -91,7 +91,9 @@ for the user-facing structure.
   which returns their own record once the principal has linked the login in
   `student_accounts` (`link_student_account`, Staff & Roles).
 - Granting `teacher` by any path creates the `staff` record if there is none
-  (trigger, migration 38). Revoking the role keeps it.
+  (trigger, migration 38). Revoking the role keeps it and any assignments, so
+  a policy that grants teacher access must match them against
+  `current_teacher_staff_id()`, not `current_staff_id()` (migration 39).
 - A new signup is granted a role by the `handle_new_user` trigger:
   1. `/register` (parent self-signup) — hardcoded `signup_source: "portal"`,
      grants `parent`.
