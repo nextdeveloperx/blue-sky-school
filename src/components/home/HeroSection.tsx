@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { GraduationCap, ArrowRight, BookOpen, Users, Shield } from "lucide-react";
+import { ArrowRight, BookOpen, Users, Shield } from "lucide-react";
 import CursorTrailLine from "./CursorFollowLine";
 import { CURRENT_ADMISSION_SESSION } from "@/lib/content/admissions";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import logo from "@/assets/blue-sky-school-logo.png";
 
 const HeroSection = () => {
   // get_public_school_stats() is a minimal, anon-grantable security-definer
@@ -131,9 +132,9 @@ const HeroSection = () => {
             {/* Main Card */}
             <div className="bg-card rounded-2xl p-6 shadow-lg border border-border">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center">
-                  <GraduationCap className="w-7 h-7 text-primary-foreground" />
-                </div>
+                {/* 3:2 box to match the file, whose transparent side margins
+                    the negative margin offsets. */}
+                <img src={logo} alt="Blue Sky School crest" className="w-24 h-16 -mx-3 object-contain shrink-0" />
                 <div>
                   <h3 className="font-heading font-semibold text-lg text-foreground">Blue Sky School</h3>
                   <p className="text-sm text-muted-foreground">Excellence in Education</p>
