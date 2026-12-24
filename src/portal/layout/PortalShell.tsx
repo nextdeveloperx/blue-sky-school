@@ -4,7 +4,17 @@ import { Button } from "@/components/ui/button";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import logo from "@/assets/blue-sky-school-logo.png";
 
-const PortalShell = ({ children }: { children: ReactNode }) => {
+interface PortalShellProps {
+  children: ReactNode;
+  title?: string;
+  homePath?: string;
+}
+
+const PortalShell = ({
+  children,
+  title = "Blue Sky Family Dashboard",
+  homePath = "/portal",
+}: PortalShellProps) => {
   const navigate = useNavigate();
 
   async function signOut() {
@@ -16,9 +26,9 @@ const PortalShell = ({ children }: { children: ReactNode }) => {
   return (
     <div className="min-h-screen flex flex-col bg-[hsl(var(--admin-background))]">
       <header className="border-b border-border bg-card h-14 flex items-center justify-between px-4 shadow-sm">
-        <Link to="/portal" className="flex items-center gap-2">
+        <Link to={homePath} className="flex items-center gap-2">
           <img src={logo} alt="Blue Sky School crest" className="w-8 h-8 object-contain shrink-0" />
-          <span className="font-heading font-semibold text-sm">Blue Sky Family Dashboard</span>
+          <span className="font-heading font-semibold text-sm">{title}</span>
         </Link>
         <Button variant="ghost" size="sm" onClick={signOut}>
           Sign out

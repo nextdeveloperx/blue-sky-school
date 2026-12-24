@@ -1436,6 +1436,42 @@ export type Database = {
           },
         ]
       }
+      student_accounts: {
+        Row: {
+          created_at: string
+          id: string
+          profile_id: string
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          profile_id: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          profile_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_accounts_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_accounts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: true
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       students: {
         Row: {
           academic_year_id: string
@@ -1667,6 +1703,18 @@ export type Database = {
       approve_results: { Args: { p_result_ids: string[] }; Returns: number }
       assign_role: {
         Args: { new_role: string; target_user_id: string }
+        Returns: undefined
+      }
+      get_my_student_record: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      link_student_account: {
+        Args: { p_profile_id: string; p_student_id: string }
+        Returns: undefined
+      }
+      unlink_student_account: {
+        Args: { p_profile_id: string }
         Returns: undefined
       }
       revoke_role: {

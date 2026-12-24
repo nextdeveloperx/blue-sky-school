@@ -26,6 +26,7 @@ import UpdatePasswordPage from "./pages/UpdatePasswordPage";
 // Supabase/table dependencies) never ship in the public marketing site's bundle.
 const AdminApp = lazy(() => import("./admin/AdminApp"));
 const ParentPortalApp = lazy(() => import("./portal/ParentPortalApp"));
+const StudentApp = lazy(() => import("./student/StudentApp"));
 
 const queryClient = new QueryClient();
 
@@ -86,6 +87,14 @@ const App = () => (
                 element={
                   <Suspense fallback={<PrivateAppFallback />}>
                     <ParentPortalApp />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/student/*"
+                element={
+                  <Suspense fallback={<PrivateAppFallback />}>
+                    <StudentApp />
                   </Suspense>
                 }
               />

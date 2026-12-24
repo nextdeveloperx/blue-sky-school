@@ -15,6 +15,9 @@ Live: [blue-sky-school.vercel.app](https://blue-sky-school.vercel.app)
   database (`user_roles`, RLS-scoped) and they're redirected automatically —
   there is no role picker. `/register` is the only public self-registration
   route, and it only ever creates a **parent** account.
+- **Student dashboard** (`/student`) — `student` is the default role for a new
+  account. It shows nothing but "contact the office" until the principal links
+  the login to a student record on Staff & Roles.
 - **Admin app** (`/admin/*`) — principal, accountant, and teacher
   dashboards: academic setup, students, staff & role management, teacher
   assignments, fees, payments, payroll, exams, marks, results,

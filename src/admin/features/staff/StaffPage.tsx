@@ -38,10 +38,14 @@ import {
 import { StatusBadge } from "@/components/StatusBadge";
 import { InfoHelp } from "@/components/InfoHelp";
 import { RowActionsMenu, type RowAction } from "@/components/RowActionsMenu";
+import {
+  StudentSearchCombobox,
+  type StudentSearchResult,
+} from "@/admin/features/fees/StudentSearchCombobox";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import type { AppRole } from "@/lib/auth/useSession";
 
-const ROLES: AppRole[] = ["principal", "accountant", "teacher", "parent"];
+const ROLES: AppRole[] = ["principal", "accountant", "teacher", "parent", "student"];
 const INVITABLE_ROLES: Extract<AppRole, "teacher" | "accountant">[] = ["teacher", "accountant"];
 
 interface ProfileRow {
@@ -66,6 +70,8 @@ export default function StaffPage() {
   const [staffRecordDialog, setStaffRecordDialog] = useState<ProfileRow | null>(null);
   const [staffRecordDesignation, setStaffRecordDesignation] = useState("");
   const [detailProfile, setDetailProfile] = useState<ProfileRow | null>(null);
+  const [linkDialog, setLinkDialog] = useState<ProfileRow | null>(null);
+  const [linkStudent, setLinkStudent] = useState<StudentSearchResult | null>(null);
 
   const { data: profiles } = useQuery({
     queryKey: ["profiles_with_roles_and_staff"],
@@ -89,6 +95,23 @@ export default function StaffPage() {
           staffCode: staffRecord[0]?.staff_code ?? null,
         };
       });
+    },
+  });
+
+  // profile_id -> the linked student's "name (admission no)".
+  const { data: studentLinks } = useQuery({
+    queryKey: ["student_accounts"],
+    queryFn: async (): Promise<Record<string, string>> => {
+      const { data, error } = await supabase
+        .from("student_accounts")
+        .select("profile_id, students(full_name, admission_no)");
+      if (error) throw error;
+      return Object.fromEntries(
+        (data ?? []).map((row) => {
+          const student = row.students as unknown as { full_name: string; admission_no: string } | null;
+          return [row.profile_id, student ? `${student.full_name} (${student.admission_no})` : ""];
+        }),
+      );
     },
   });
 
@@ -135,6 +158,31 @@ export default function StaffPage() {
     }
     toast.success(`Revoked ${role}`);
     queryClient.invalidateQueries({ queryKey: ["profiles_with_roles_and_staff"] });
+  }
+
+  async function linkStudentAccount() {
+    if (!linkDialog || !linkStudent) return;
+    const { error } = await supabase.rpc("link_student_account", {
+      p_profile_id: linkDialog.id,
+      p_student_id: linkStudent.id,
+    });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Login linked to student record");
+    setLinkDialog(null);
+    queryClient.invalidateQueries({ queryKey: ["student_accounts"] });
+  }
+
+  async function unlinkStudentAccount(profileId: string) {
+    const { error } = await supabase.rpc("unlink_student_account", { p_profile_id: profileId });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Login unlinked");
+    queryClient.invalidateQueries({ queryKey: ["student_accounts"] });
   }
 
   async function toggleActive(profileId: string, isActive: boolean) {
@@ -226,6 +274,22 @@ export default function StaffPage() {
         separatorBefore: role === p.roles[0],
         destructive: true,
         onSelect: () => revokeRole(p.id, role),
+      });
+    }
+
+    if (p.roles.includes("student")) {
+      const linked = p.id in (studentLinks ?? {});
+      actions.push({
+        label: linked ? "Unlink student record" : "Link to student record",
+        separatorBefore: true,
+        onSelect: () => {
+          if (linked) {
+            unlinkStudentAccount(p.id);
+          } else {
+            setLinkStudent(null);
+            setLinkDialog(p);
+          }
+        },
       });
     }
 
@@ -434,6 +498,11 @@ export default function StaffPage() {
                         ))}
                       </div>
                     )}
+                    {p.roles.includes("student") && (
+                      <div className="text-xs text-muted-foreground mt-1">
+                        {studentLinks?.[p.id] ? `Linked: ${studentLinks[p.id]}` : "Not linked to a record"}
+                      </div>
+                    )}
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={p.is_active ? "active" : "inactive"} />
@@ -519,6 +588,28 @@ export default function StaffPage() {
             </div>
             <Button className="w-full" onClick={createStaffRecord}>
               Create staff record
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!linkDialog} onOpenChange={(open) => !open && setLinkDialog(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Link {linkDialog?.email} to a student</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              This login will see that student's class, published results, and outstanding fees.
+              Check you have the right person first.
+            </p>
+            <StudentSearchCombobox
+              value={linkStudent?.id ?? ""}
+              selectedLabel={linkStudent ? `${linkStudent.full_name} (${linkStudent.admission_no})` : null}
+              onSelect={setLinkStudent}
+            />
+            <Button className="w-full" onClick={linkStudentAccount} disabled={!linkStudent}>
+              Link student record
             </Button>
           </div>
         </DialogContent>

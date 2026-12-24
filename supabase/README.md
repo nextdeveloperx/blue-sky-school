@@ -17,7 +17,8 @@ When adding a new migration:
 
 ## Roles
 
-Four roles in `user_roles`: `principal`, `accountant`, `teacher`, `parent`.
+Five roles in `user_roles`: `principal`, `accountant`, `teacher`, `parent`,
+`student`. `student` is the default for a new account and grants no table access.
 Role assignment only ever happens through the `assign_role(target_user_id,
 new_role)` RPC, which is principal-only (self-checked inside the function).
 There is no direct insert/update policy on `user_roles` — this is deliberate,

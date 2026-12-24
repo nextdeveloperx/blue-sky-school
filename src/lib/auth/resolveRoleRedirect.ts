@@ -14,5 +14,8 @@ export function resolveRoleRedirect(roles: AppRole[]): string | null {
   if (roles.includes("parent")) {
     return "/portal";
   }
+  if (roles.includes("student")) {
+    return "/student";
+  }
   return null;
 }

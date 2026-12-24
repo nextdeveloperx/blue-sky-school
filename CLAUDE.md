@@ -78,22 +78,23 @@ for the user-facing structure.
 
 ## Roles and auth model
 
-- Four roles exist today: `principal`, `accountant`, `teacher`, `parent` —
-  enforced by a `CHECK` constraint on `user_roles.role`. There is **no
-  student login/role** — `students` has no link to `auth.users`. Don't
-  assume one exists; verify against the schema before building on top of
-  "student accounts."
-- A brand-new signup is granted **zero** roles by default. The only two
-  ways a role is ever granted:
+- Five roles: `principal`, `accountant`, `teacher`, `parent`, `student` —
+  enforced by a `CHECK` constraint on `user_roles.role` (migration 35).
+- The `student` role grants **no** table access: no RLS policy names it, and
+  none should. A student reads data only through `get_my_student_record()`,
+  which returns their own record once the principal has linked the login in
+  `student_accounts` (`link_student_account`, Staff & Roles).
+- A new signup is granted a role by the `handle_new_user` trigger:
   1. `/register` (parent self-signup) — hardcoded `signup_source: "portal"`,
-     consumed by the `handle_new_user` trigger to grant exactly `parent`.
-  2. A principal-created `staff_invitations` row, consumed by the same
-     trigger on signup, to grant `teacher`/`accountant` with a
-     principal-chosen designation. Never trust client-supplied metadata for
-     this — the trigger reads only the invitation row, never
-     `raw_user_meta_data`.
-- `assign_role` / `revoke_role` (principal-only RPCs) are the only way
-  `user_roles` is ever written outside of the two paths above — there is no
+     grants `parent`.
+  2. A principal-created `staff_invitations` row grants `teacher`/`accountant`
+     with a principal-chosen designation. Never trust client-supplied metadata
+     for this — the trigger reads only the invitation row.
+  3. Anything else gets `student`, the default. Accounts created before
+     migration 35 with no role still have none.
+- `assign_role` / `revoke_role` (principal-only RPCs; granting any other role
+  replaces `student`) are the only way
+  `user_roles` is ever written outside of the signup trigger above — there is no
   insert/update/delete RLS policy on `user_roles` at all, by design.
 - `/login` is the one public entry point. `/admin/login` and `/portal/login`
   still exist only as redirects to `/login`, for old links.

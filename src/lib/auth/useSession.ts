@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { getSupabaseClient } from "@/lib/supabase/client";
 
-export type AppRole = "principal" | "accountant" | "teacher" | "parent";
+export type AppRole = "principal" | "accountant" | "teacher" | "parent" | "student";
 
 interface SessionState {
   session: Session | null;
