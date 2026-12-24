@@ -331,12 +331,12 @@ export default function StaffPage() {
             steps: [
               "To add a new teacher or accountant: enter their email, pick the role, and select \"Send invitation\".",
               "To change an existing account's access: use the ⋮ menu on their row.",
-              "To temporarily stop someone from signing in without deleting their record: select Deactivate (Reactivate undoes this).",
+              "To temporarily block someone's access without deleting their record: select Deactivate (Reactivate undoes this).",
             ],
             rules: [
               "An invitation only ever applies to the exact email address you enter — it has no effect on any other account.",
               "Granting \"principal\" gives full control of the whole system — you'll be asked to confirm before it takes effect.",
-              "Deactivating an account blocks sign-in immediately but keeps all their past records (payments recorded, marks entered, etc.) intact.",
+              "Deactivating an account immediately blocks all school data and actions for it, but keeps all their past records (payments recorded, marks entered, etc.) intact.",
             ],
             nextSteps:
               "An invited person gets access the moment they sign up with the matching email — there's no separate approval step for them to wait on.",
@@ -550,7 +550,7 @@ export default function StaffPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Deactivate {confirmDeactivate?.email}?</AlertDialogTitle>
             <AlertDialogDescription>
-              This immediately blocks sign-in and every role-gated action for this account — it is not
+              This immediately blocks all school data and actions for this account — it is not
               just hidden from the list, every authorization check in the system rejects it right away.
               Their staff record, payroll, marks, and other history are fully preserved, and you can
               reactivate the account later. The system will refuse this if it would leave the school

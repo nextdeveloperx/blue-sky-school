@@ -41,6 +41,9 @@ for the user-facing structure.
   replacing the function. Use `DROP FUNCTION` (exact old signature) then
   `CREATE FUNCTION`, and re-apply the revoke/grant pair, since a dropped +
   recreated function does not inherit the old one's privileges.
+- A deactivated account gets no school data: policies that test ownership
+  (`profile_id = auth.uid()`) must also call `is_account_active()`, and
+  `current_staff_id()` returns null for it (migration 37).
 - `revoke update (column)` does nothing while the role holds table-wide
   `UPDATE`. Revoke on the table, then grant the allowed columns (migration
   36). A new editable column on `profiles` needs its own grant.
