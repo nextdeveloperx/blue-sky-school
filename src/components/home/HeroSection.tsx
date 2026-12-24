@@ -10,7 +10,7 @@ const HeroSection = () => {
   // get_public_school_stats() is a minimal, anon-grantable security-definer
   // RPC (migration 20261026_34) — it returns only three numbers, never a
   // student/staff name or any row from `students`/`staff` directly.
-  const { data: stats, isLoading: statsLoading, isError: statsError } = useQuery({
+  const { data: stats } = useQuery({
     queryKey: ["public_school_stats"],
     queryFn: async () => {
       const supabase = getSupabaseClient();
@@ -21,15 +21,13 @@ const HeroSection = () => {
     staleTime: 5 * 60 * 1000,
   });
 
-  const heroStats = [
-    { value: statsLoading ? "…" : statsError ? "—" : `${stats?.active_student_count ?? 0}+`, label: "Students" },
-    { value: statsLoading ? "…" : statsError ? "—" : `${stats?.active_teacher_count ?? 0}+`, label: "Teachers" },
-    // Omitted entirely (not shown as "0+" or any other placeholder) until a
-    // verified establishment date is configured — see school_settings.
-    ...(!statsLoading && !statsError && stats?.years_since_established != null
+  // Student and teacher counts are deliberately not shown (school's request,
+  // 2026-12-24). "Years" is omitted entirely until a verified establishment
+  // date is configured — see school_settings.
+  const heroStats =
+    stats?.years_since_established != null
       ? [{ value: `${Math.floor(stats.years_since_established)}+`, label: "Years" }]
-      : []),
-  ];
+      : [];
 
   return (
     <section className="relative flex items-center overflow-hidden bg-background pt-28 pb-12 lg:min-h-screen lg:py-0">
@@ -160,24 +158,21 @@ const HeroSection = () => {
               </div>
             </div>
 
-            {/* Stats Row — real counts from get_public_school_stats(), not
-                promotional placeholders. "Years" only appears once a
-                verified establishment date is configured (school_settings);
-                it is never guessed or defaulted. */}
-            <div className={`grid gap-4 ${heroStats.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-              {heroStats.map((stat, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                  className="bg-card rounded-xl p-4 text-center shadow-md border border-border"
-                >
-                  <div className="font-heading font-bold text-2xl text-primary">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground">{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
+            {/* Stats Row — "Years" only appears once a verified establishment
+                date is configured (school_settings); it is never guessed or
+                defaulted. */}
+            {heroStats.map((stat) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.5 }}
+                className="bg-card rounded-xl p-4 text-center shadow-md border border-border"
+              >
+                <div className="font-heading font-bold text-2xl text-primary">{stat.value}</div>
+                <div className="text-sm text-muted-foreground">{stat.label}</div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </div>
