@@ -49,6 +49,8 @@ vi.mock("@/lib/supabase/client", () => ({
   }),
 }));
 
+vi.mock("./TeacherDashboard", () => ({ default: () => <h1>Teacher Dashboard</h1> }));
+
 import DashboardPage from "./DashboardPage";
 
 function renderDashboard(roles: AppRole[], loading = false) {
@@ -71,8 +73,7 @@ describe("DashboardPage role-based visibility", () => {
 
   it("hides the Fee collection status by class chart for teacher", async () => {
     renderDashboard(["teacher"]);
-    // Let the gated queries resolve, then assert the chart never appears.
-    await waitFor(() => expect(screen.getByText("Active students")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Teacher Dashboard")).toBeInTheDocument());
     expect(screen.queryByText("Fee collection status by class")).not.toBeInTheDocument();
   });
 
@@ -84,7 +85,8 @@ describe("DashboardPage role-based visibility", () => {
 
   it("hides the Fee collection status by class chart while roles are still loading", async () => {
     renderDashboard(["principal"], true);
-    await waitFor(() => expect(screen.getByText("Active students")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
+    expect(screen.queryByText("Principal Dashboard")).not.toBeInTheDocument();
     expect(screen.queryByText("Fee collection status by class")).not.toBeInTheDocument();
   });
 
@@ -94,13 +96,23 @@ describe("DashboardPage role-based visibility", () => {
     unmount();
 
     renderDashboard(["teacher"]);
-    await waitFor(() => expect(screen.getByText("Active students")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Teacher Dashboard")).toBeInTheDocument());
     expect(screen.queryByText("Daily Expenses")).not.toBeInTheDocument();
   });
 
-  it("keeps general academic info (Students by class) visible to teacher", async () => {
+  it("gives a teacher their own dashboard, not the principal's", async () => {
     renderDashboard(["teacher"]);
-    await waitFor(() => expect(screen.getByText("Students by class")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Teacher Dashboard")).toBeInTheDocument());
+    expect(screen.queryByText("Principal Dashboard")).not.toBeInTheDocument();
+  });
+
+  it("titles the overview for whoever is looking at it", async () => {
+    const { unmount } = renderDashboard(["accountant"]);
+    await waitFor(() => expect(screen.getByText("Accountant Dashboard")).toBeInTheDocument());
+    unmount();
+
+    renderDashboard(["principal", "teacher"]);
+    await waitFor(() => expect(screen.getByText("Principal Dashboard")).toBeInTheDocument());
   });
 
   it("shows the Outstanding fees by class chart for principal but not teacher", async () => {
@@ -109,7 +121,7 @@ describe("DashboardPage role-based visibility", () => {
     unmount();
 
     renderDashboard(["teacher"]);
-    await waitFor(() => expect(screen.getByText("Active students")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Teacher Dashboard")).toBeInTheDocument());
     expect(screen.queryByText("Outstanding fees by class")).not.toBeInTheDocument();
   });
 

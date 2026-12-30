@@ -39,21 +39,14 @@ import { getSupabaseClient } from "@/lib/supabase/client";
 import { formatMinor, formatMinorAxis } from "@/lib/finance/money";
 import { computeExpenseTotals } from "@/lib/expenses/expenseHelpers";
 import { useSession } from "@/lib/auth/useSession";
+import { StatCard } from "./StatCard";
+import TeacherDashboard from "./TeacherDashboard";
 
 const feeChartConfig = {
   paid: { label: "Paid", color: "hsl(var(--chart-1))" },
   partial: { label: "Partial", color: "hsl(var(--chart-2))" },
   pending: { label: "Pending", color: "hsl(var(--chart-3))" },
 } satisfies ChartConfig;
-
-function StatCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="card-elevated p-4">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="font-heading font-bold text-2xl text-foreground">{value}</p>
-    </div>
-  );
-}
 
 interface StudentRow {
   id: string;
@@ -77,7 +70,21 @@ interface FeeScheduleRow {
   admission_no: string;
 }
 
+/** Principal and accountant see the school overview; a teacher sees their own classes. */
 const DashboardPage = () => {
+  const { roles, loading } = useSession();
+  if (loading) {
+    return (
+      <p className="text-sm text-muted-foreground" role="status">
+        Loading…
+      </p>
+    );
+  }
+  if (roles.includes("principal") || roles.includes("accountant")) return <SchoolDashboard />;
+  return <TeacherDashboard />;
+};
+
+const SchoolDashboard = () => {
   const supabase = getSupabaseClient();
   const { roles, loading: rolesLoading } = useSession();
   // Dashboard financial visibility, resolved from the server-verified role
@@ -288,7 +295,9 @@ const DashboardPage = () => {
     <div className="space-y-8">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-heading font-bold text-2xl text-foreground">Principal Dashboard</h1>
+          <h1 className="font-heading font-bold text-2xl text-foreground">
+            {isPrincipal ? "Principal Dashboard" : roles.includes("accountant") ? "Accountant Dashboard" : "Dashboard"}
+          </h1>
           <p className="text-muted-foreground">An overview of the school, updated live from the database.</p>
         </div>
         <div className="flex items-center gap-2">
