@@ -19,6 +19,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import ClassTeachers from "./ClassTeachers";
 
 export default function TeacherAssignmentsPage() {
   const supabase = getSupabaseClient();
@@ -238,6 +239,8 @@ export default function TeacherAssignmentsPage() {
       </Table>
       </div>
       )}
+
+      {currentYear && <ClassTeachers academicYearId={currentYear.id} />}
     </div>
   );
 }
