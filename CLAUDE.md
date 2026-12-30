@@ -94,6 +94,9 @@ for the user-facing structure.
   (trigger, migration 38). Revoking the role keeps it and any assignments, so
   a policy that grants teacher access must match them against
   `current_teacher_staff_id()`, not `current_staff_id()` (migration 39).
+- Students are admitted through `admit_student()` (migration 40). Teachers may
+  admit only into `admissible_section_ids()`; they have no insert policy on
+  `students` and none should be added.
 - A new signup is granted a role by the `handle_new_user` trigger:
   1. `/register` (parent self-signup) — hardcoded `signup_source: "portal"`,
      grants `parent`.

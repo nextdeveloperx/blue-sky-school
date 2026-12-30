@@ -1689,6 +1689,22 @@ export type Database = {
       }
     }
     Functions: {
+      admissible_section_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      admit_student: {
+        Args: {
+          p_admission_no?: string
+          p_dob?: string
+          p_full_name: string
+          p_gender?: string
+          p_guardian_name?: string
+          p_guardian_phone?: string
+          p_section_id: string
+        }
+        Returns: string
+      }
       add_salary_adjustment: {
         Args: {
           p_amount_minor: number

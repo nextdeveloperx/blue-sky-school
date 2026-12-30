@@ -203,7 +203,7 @@ export default function StudentsPage() {
           <h1 className="font-heading font-bold text-2xl text-foreground">Students</h1>
           <p className="text-muted-foreground">Admission and records.</p>
         </div>
-        {currentYear && <AddStudentDialog academicYearId={currentYear.id} />}
+        {currentYear && <AddStudentDialog academicYearId={currentYear.id} isOffice={canManage} />}
       </div>
 
       {!currentYear && (
