@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/form";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import { resolveRoleRedirect } from "@/lib/auth/resolveRoleRedirect";
+import { GoogleSignInButton } from "@/lib/auth/GoogleSignInButton";
 import type { AppRole } from "@/lib/auth/useSession";
 import logo from "@/assets/blue-sky-school-logo-small.png";
 
@@ -212,17 +213,21 @@ export function LoginForm() {
         </div>
       </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        className="w-full"
-        onClick={signInWithGoogle}
-        disabled={isGoogleSubmitting}
-        aria-label="Continue with Google"
-      >
-        <GoogleIcon />
-        {isGoogleSubmitting ? "Redirecting…" : "Continue with Google"}
-      </Button>
+      <GoogleSignInButton
+        fallback={
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={signInWithGoogle}
+            disabled={isGoogleSubmitting}
+            aria-label="Continue with Google"
+          >
+            <GoogleIcon />
+            {isGoogleSubmitting ? "Redirecting…" : "Continue with Google"}
+          </Button>
+        }
+      />
 
       <p className="text-sm text-center">
         <Link to="/reset-password" className="text-primary hover:underline font-medium">
