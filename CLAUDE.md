@@ -97,6 +97,8 @@ for the user-facing structure.
 - Students are admitted through `admit_student()` (migration 40). Teachers may
   admit only into `admissible_section_ids()`; they have no insert policy on
   `students` and none should be added.
+- A class teacher reads and enters marks for every subject of their own section
+  (migration 41); a subject assignment gives that one section + subject only.
 - A new signup is granted a role by the `handle_new_user` trigger:
   1. `/register` (parent self-signup) — hardcoded `signup_source: "portal"`,
      grants `parent`.

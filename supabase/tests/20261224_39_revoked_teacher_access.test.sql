@@ -83,7 +83,8 @@ begin
   if v_seen <> '1111110' then raise exception 'FAIL subject teacher before: %', v_seen; end if;
   perform set_config('request.jwt.claim.sub', v_class_teacher::text, true);
   execute v_probe into v_seen;
-  if v_seen <> '1000001' then raise exception 'FAIL class teacher before: %', v_seen; end if;
+  -- The mark is visible to the class teacher since migration 41.
+  if v_seen <> '1100001' then raise exception 'FAIL class teacher before: %', v_seen; end if;
 
   -- 2. Revoked: nothing about the student, and no marks can be written.
   perform set_config('request.jwt.claim.sub', v_principal::text, true);

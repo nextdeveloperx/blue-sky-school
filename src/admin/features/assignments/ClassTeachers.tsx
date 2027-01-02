@@ -103,7 +103,7 @@ export default function ClassTeachers({ academicYearId }: { academicYearId: stri
         <h2 className="font-heading font-bold text-xl text-foreground">Class Teachers</h2>
         <p className="text-muted-foreground">
           One per section, and one teacher can have several. A class teacher can see that section's
-          students and add new ones. Entering marks still needs a subject assignment above.
+          students, add new ones and enter their marks in every subject.
         </p>
       </div>
 
