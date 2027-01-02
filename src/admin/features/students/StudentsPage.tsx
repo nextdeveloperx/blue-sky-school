@@ -26,6 +26,8 @@ import { RowActionsMenu, type RowAction } from "@/components/RowActionsMenu";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import { useSession } from "@/lib/auth/useSession";
 import AddStudentDialog from "./AddStudentDialog";
+import DobCell from "./DobCell";
+import AdmissionNoCell from "./AdmissionNoCell";
 
 type StudentRow = {
   id: string;
@@ -234,6 +236,7 @@ export default function StudentsPage() {
               <TableHead>Admission No.</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Class / Section</TableHead>
+              <TableHead>Date of birth</TableHead>
               <TableHead>Status</TableHead>
               {canManage && <TableHead />}
             </TableRow>
@@ -246,10 +249,20 @@ export default function StudentsPage() {
               } | null;
               return (
                 <TableRow key={s.id}>
-                  <TableCell className="font-mono text-sm">{s.admission_no}</TableCell>
+                  <TableCell className="font-mono text-sm">
+                    <AdmissionNoCell
+                      studentId={s.id}
+                      name={s.full_name}
+                      admissionNo={s.admission_no}
+                      canEdit={roles.includes("principal")}
+                    />
+                  </TableCell>
                   <TableCell className="font-medium">{s.full_name}</TableCell>
                   <TableCell>
                     {sectionInfo ? `${sectionInfo.classes?.name} - ${sectionInfo.name}` : "—"}
+                  </TableCell>
+                  <TableCell>
+                    <DobCell studentId={s.id} name={s.full_name} dob={s.dob} />
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={s.status} />

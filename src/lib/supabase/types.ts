@@ -1705,6 +1705,10 @@ export type Database = {
         }
         Returns: string
       }
+      set_student_dob: {
+        Args: { p_dob: string; p_student_id: string }
+        Returns: undefined
+      }
       add_salary_adjustment: {
         Args: {
           p_amount_minor: number
